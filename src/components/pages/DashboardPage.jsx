@@ -1,4 +1,3 @@
-// src/components/pages/DashboardPage.jsx
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import AgentCard from "../agents/AgentCard";
@@ -26,7 +25,6 @@ export default function DashboardPage({
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
 
-  // якорь, к которому будем скроллить при "Show more"
   const loadMoreAnchorRef = useRef(null);
 
   const filtered = useMemo(() => {
@@ -49,12 +47,10 @@ export default function DashboardPage({
     });
   }, [query, filters]);
 
-  // при смене фильтров/поиска — показываем снова только первые 6
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE);
   }, [query, filters.category, filters.pricing]);
 
-  // после увеличения visibleCount (то есть Show more) — плавно скроллим вниз
   useEffect(() => {
     if (visibleCount > INITIAL_VISIBLE && loadMoreAnchorRef.current) {
       loadMoreAnchorRef.current.scrollIntoView({
@@ -80,7 +76,6 @@ export default function DashboardPage({
         transition={{ duration: 0.5, ease: "easeOut" }}
         className="flex flex-col gap-6 h-full"
       >
-        {/* Search + quick filters */}
         <section className="relative space-y-4">
           <div className="relative max-w-xl">
             <p className="text-[11px] uppercase tracking-[0.3em] text-neutral-500 mb-1">
@@ -109,7 +104,6 @@ export default function DashboardPage({
             </div>
           </div>
 
-          {/* quick category chips + mobile Filters button */}
           <div className="relative flex items-center justify-between gap-3">
             <div className="flex flex-wrap gap-2 text-xs">
               {QUICK_CATEGORIES.map((cat) => {
@@ -134,7 +128,6 @@ export default function DashboardPage({
               })}
             </div>
 
-            {/* Mobile-only Filters button */}
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(true)}
@@ -146,7 +139,6 @@ export default function DashboardPage({
           </div>
         </section>
 
-        {/* Grid */}
         <section className="flex-1">
           <div className="flex items-center justify-between mb-3 text-xs text-neutral-500">
             <span>
@@ -195,7 +187,6 @@ export default function DashboardPage({
             </div>
           </AnimatePresence>
 
-          {/* anchor for smooth scroll after "Show more" */}
           <div ref={loadMoreAnchorRef} className="h-0" />
 
           {canShowMore && (
@@ -216,7 +207,6 @@ export default function DashboardPage({
         </section>
       </motion.div>
 
-      {/* Mobile filters sheet */}
       <AnimatePresence>
         {mobileFiltersOpen && (
           <MobileFiltersSheet
@@ -230,7 +220,6 @@ export default function DashboardPage({
   );
 }
 
-// Bottom sheet for mobile filters
 function MobileFiltersSheet({ filters, onUpdateFilters, onClose }) {
   return (
     <motion.div
@@ -239,10 +228,8 @@ function MobileFiltersSheet({ filters, onUpdateFilters, onClose }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
-      {/* tap to close */}
       <button type="button" className="absolute inset-0" onClick={onClose} />
 
-      {/* SHEET */}
       <motion.div
         className="relative w-full max-w-md h-[70vh] max-h-[80vh] rounded-t-3xl border border-white/10 bg-black/92 px-4 pt-4 pb-6"
         initial={{ y: "100%" }}

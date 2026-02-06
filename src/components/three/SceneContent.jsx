@@ -73,10 +73,8 @@ function HaloRing() {
 export default function SceneContent() {
   return (
     <>
-      {/* slightly off-black background */}
       <color attach="background" args={["#020204"]} />
 
-      {/* Lights */}
       <ambientLight intensity={0.5} />
       <directionalLight
         intensity={1.6}
@@ -94,14 +92,12 @@ export default function SceneContent() {
       <Environment preset="warehouse" />
 
       <group position={[0, -1.3, 0]}>
-        {/* Main mannequin on the right */}
         <Float speed={1} rotationIntensity={0.4} floatIntensity={0.5}>
           <group position={[1.6, 0, 0]}>
             <Mannequin />
           </group>
         </Float>
 
-        {/* Bright halo and panels around mannequin */}
         <HaloRing />
 
         <FloatingPanel
@@ -120,14 +116,12 @@ export default function SceneContent() {
           scale={0.7}
         />
 
-        {/* Ground + particles */}
         <GroundGrid />
         <Particles />
       </group>
 
       <CameraRig />
 
-      {/* Post-processing for glow & depth */}
       <EffectComposer>
         <Bloom
           intensity={1.1}

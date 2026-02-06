@@ -1,4 +1,3 @@
-// src/App.jsx
 import React, { useState } from "react";
 import { AnimatePresence } from "framer-motion";
 
@@ -11,23 +10,19 @@ export default function App() {
   const [selectedAgent, setSelectedAgent] = useState(null);
   const [assistantAgent, setAssistantAgent] = useState(null);
 
-  // filters for directory
   const [filters, setFilters] = useState({
     category: "All",
     pricing: "All",
   });
 
-  // when user clicks "Use in Assistant" in agent drawer
   const handleUseInAssistant = (agent) => {
     if (!agent) return;
     setAssistantAgent(agent);
     setView("assistant");
   };
 
-  // when user clicks on agent card in directory
   const handleSelectAgent = (agent) => {
     setSelectedAgent(agent);
-    // также запоминаем его как активного для ассистента
     setAssistantAgent(agent);
   };
 

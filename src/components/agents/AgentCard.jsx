@@ -37,7 +37,6 @@ export default function AgentCard({ agent, onClick }) {
     >
       <div className="pointer-events-none absolute inset-[1px] rounded-[22px] bg-gradient-to-b from-black/78 via-black/70 to-black/88 opacity-95" />
 
-      {/* Glow outline при hover — оставляем, но поднимаем по z */}
       <div className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0">
         <div className="absolute inset-[-1px] rounded-3xl bg-gradient-to-b from-white/60 via-white/10 to-transparent opacity-40" />
       </div>
@@ -80,7 +79,6 @@ export default function AgentCard({ agent, onClick }) {
           </span>
         </div>
 
-        {/* spotlight как был, если хочешь — можно оставить */}
         <div className="pointer-events-none absolute -top-12 right-[-40px] h-32 w-32 rounded-full bg-white/10 blur-3xl opacity-60" />
       </div>
     </motion.article>

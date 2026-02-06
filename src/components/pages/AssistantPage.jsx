@@ -1,4 +1,3 @@
-// src/components/pages/AssistantPage.jsx
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AGENTS } from "../../data/agents";
@@ -39,7 +38,6 @@ export default function AssistantPage({ activeAgent, onSwitchAgent }) {
     ],
   };
 
-  // авто-скролл вниз
   useEffect(() => {
     if (!scrollRef.current) return;
     scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -81,9 +79,7 @@ export default function AssistantPage({ activeAgent, onSwitchAgent }) {
       exit={{ opacity: 0, y: 20, filter: "blur(10px)" }}
       transition={{ duration: 0.5, ease: "easeOut" }}
     >
-      {/* Chat column */}
       <section className="relative flex-1 rounded-3xl border border-white/10 bg-black/60 backdrop-blur-2xl overflow-hidden flex flex-col">
-        {/* top bar */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-black/60">
           <div className="flex flex-col">
             <span className="text-[11px] uppercase tracking-[0.3em] text-neutral-500">
@@ -108,7 +104,6 @@ export default function AssistantPage({ activeAgent, onSwitchAgent }) {
           </div>
         </div>
 
-        {/* messages */}
         <div
           ref={scrollRef}
           className="flex-1 overflow-y-auto px-4 py-4 space-y-3"
@@ -124,7 +119,6 @@ export default function AssistantPage({ activeAgent, onSwitchAgent }) {
           </AnimatePresence>
         </div>
 
-        {/* suggestions */}
         <div className="px-4 pb-2 gap-2 flex flex-wrap text-[11px] text-neutral-300">
           {SUGGESTIONS.map((s) => (
             <button
@@ -138,7 +132,6 @@ export default function AssistantPage({ activeAgent, onSwitchAgent }) {
           ))}
         </div>
 
-        {/* input bar */}
         <div className="border-t border-white/10 bg-black/80 px-3 py-3">
           <div className="relative rounded-full border border-white/15 bg-black/70 px-3 py-2 flex items-center gap-2">
             <input
@@ -164,7 +157,6 @@ export default function AssistantPage({ activeAgent, onSwitchAgent }) {
         </div>
       </section>
 
-      {/* Agent side panel (hidden on very small screens) */}
       <section className="hidden lg:flex w-80 xl:w-96 flex-col rounded-3xl border border-white/10 bg-black/70 backdrop-blur-2xl p-4 gap-4">
         <div>
           <p className="text-[11px] uppercase tracking-[0.3em] text-neutral-500 mb-2">
@@ -260,11 +252,9 @@ function MessageBubble({ role, text }) {
   );
 }
 
-// поиск релевантных агентов + генерация текста ответа
 function buildReplyWithRecommendations(userText, focusedAgent) {
   const query = userText.toLowerCase();
 
-  // простая евристика по категориям и тегам
   const scored = AGENTS.map((a) => {
     let score = 0;
 
@@ -284,7 +274,6 @@ function buildReplyWithRecommendations(userText, focusedAgent) {
       score += 2;
     }
 
-    // лёгкий буст рейтинга
     score += a.rating || 0;
 
     return { agent: a, score };
@@ -320,7 +309,6 @@ function buildReplyWithRecommendations(userText, focusedAgent) {
   base +=
     "\n\nYou can open any of these in the main directory or use “Use in Assistant” to focus on a single agent.";
 
-  // подсказка про текущего активного агента
   if (focusedAgent?.name) {
     base += `\n\nCurrent assistant focus: ${focusedAgent.name}.`;
   }

@@ -1,7 +1,5 @@
-// src/data/agents.js
 
 export const AGENTS = [
-  // CHAT ··········································
   {
     id: "chatgpt-4o",
     name: "ChatGPT 4o",
@@ -66,7 +64,6 @@ export const AGENTS = [
     ],
   },
 
-  // IMAGE ·········································
   {
     id: "dalle-studio",
     name: "DALL·E Studio",
@@ -131,7 +128,6 @@ export const AGENTS = [
     ],
   },
 
-  // VIDEO ·········································
   {
     id: "runway-director",
     name: "Runway Director",
@@ -175,7 +171,6 @@ export const AGENTS = [
     ],
   },
 
-  // CODE ··········································
   {
     id: "cursor-copilot",
     name: "Cursor Copilot",
@@ -240,7 +235,6 @@ export const AGENTS = [
     ],
   },
 
-  // PRODUCTIVITY / WORKFLOWS ······················
   {
     id: "notion-brain",
     name: "Notion Brain",
@@ -305,7 +299,6 @@ export const AGENTS = [
     ],
   },
 
-  // DATA / ANALYTICS ······························
   {
     id: "data-analyst-lite",
     name: "Data Analyst Lite",
@@ -328,7 +321,6 @@ export const AGENTS = [
     ],
   },
 
-  // SEO / CONTENT ·································
   {
     id: "seo-oracle",
     name: "SEO Oracle",
@@ -372,7 +364,6 @@ export const AGENTS = [
     ],
   },
 
-  // META / HUB ····································
   {
     id: "ai-tools-hub-meta",
     name: "AI Tools Hub Meta Assistant",

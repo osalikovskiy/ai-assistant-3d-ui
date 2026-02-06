@@ -1,4 +1,3 @@
-// src/components/agents/AgentDetailDrawer.jsx
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 
@@ -16,7 +15,6 @@ export default function AgentDetailDrawer({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
-      {/* Desktop: click on dark area closes drawer */}
       <button
         type="button"
         className="hidden lg:block flex-1"
@@ -56,12 +54,9 @@ function AgentPanel({ agent, onClose, onUseInAssistant }) {
         lg:rounded-3xl
       "
     >
-      {/* soft highlight */}
       <div className="pointer-events-none absolute inset-0 rounded-3xl bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.18),_transparent_55%)]" />
 
-      {/* scrollable content */}
       <div className="relative z-10 flex-1 overflow-y-auto px-5 pt-4 pb-24">
-        {/* header */}
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
             <p className="text-[11px] uppercase tracking-[0.3em] text-neutral-500 mb-1">
@@ -87,7 +82,6 @@ function AgentPanel({ agent, onClose, onUseInAssistant }) {
             )}
           </div>
 
-          {/* close */}
           <button
             type="button"
             onClick={onClose}
@@ -97,10 +91,8 @@ function AgentPanel({ agent, onClose, onUseInAssistant }) {
           </button>
         </div>
 
-        {/* description */}
         <p className="text-sm text-neutral-200 mb-5">{agent.description}</p>
 
-        {/* capabilities */}
         {agent.capabilities && agent.capabilities.length > 0 && (
           <div className="mb-5">
             <h3 className="text-[11px] uppercase tracking-[0.3em] text-neutral-500 mb-2">
@@ -117,7 +109,6 @@ function AgentPanel({ agent, onClose, onUseInAssistant }) {
           </div>
         )}
 
-        {/* use cases */}
         {agent.useCases && agent.useCases.length > 0 && (
           <div className="mb-4">
             <h3 className="text-[11px] uppercase tracking-[0.3em] text-neutral-500 mb-2">
@@ -137,7 +128,6 @@ function AgentPanel({ agent, onClose, onUseInAssistant }) {
           </div>
         )}
 
-        {/* MOBILE / TABLET actions – directly under text */}
         <div className="mt-5 border-t border-white/10 pt-4 flex flex-wrap gap-2 justify-between lg:hidden">
           <div className="flex flex-wrap gap-2">
             <button
@@ -163,7 +153,6 @@ function AgentPanel({ agent, onClose, onUseInAssistant }) {
         </div>
       </div>
 
-      {/* DESKTOP footer actions – pinned to bottom */}
       <div className="relative z-10 hidden lg:flex border-t border-white/10 bg-black/95 px-5 py-3 flex-wrap gap-2 justify-between">
         <div className="flex flex-wrap gap-2">
           <button
@@ -213,7 +202,6 @@ function CopyLinkButton({ url }) {
       whileTap={{ scale: 0.96 }}
       className="relative inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 text-[11px] leading-none px-3 py-2 text-neutral-200 gap-1.5 overflow-hidden"
     >
-      {/* зелёный индикатор только когда скопировано */}
       {copied && (
         <span className="flex h-3 w-3 items-center justify-center">
           <span className="h-3 w-3 rounded-full border border-emerald-300/80 bg-emerald-300/10" />
@@ -221,7 +209,6 @@ function CopyLinkButton({ url }) {
         </span>
       )}
 
-      {/* текст с плавной сменой Copy link ↔ Copied */}
       <motion.span
         key={copied ? "copied" : "copy"}
         initial={{ opacity: 0, y: 6 }}

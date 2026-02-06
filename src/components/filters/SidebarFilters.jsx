@@ -1,4 +1,3 @@
-// src/components/filters/SidebarFilters.jsx
 import React from "react";
 
 const sections = [

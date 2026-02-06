@@ -9,7 +9,6 @@ const tabs = [
 export default function Header({ view, onChangeView }) {
   return (
     <header className="flex items-center justify-between px-4 sm:px-8 pt-4 pb-2 border-b border-white/5 bg-black/40 backdrop-blur-2xl">
-      {/* Brand */}
       <div className="flex items-center gap-3">
         <div className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-neutral-900 to-neutral-700 border border-white/10">
           <span className="text-[9px] tracking-[0.18em] uppercase text-neutral-300">
@@ -26,7 +25,6 @@ export default function Header({ view, onChangeView }) {
         </div>
       </div>
 
-      {/* Tabs */}
       <nav className="relative flex items-center gap-2 text-xs md:text-sm bg-white/5 rounded-full border border-white/10 px-1 py-1">
         {tabs.map((tab) => {
           const active = tab.id === view;
