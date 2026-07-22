@@ -24,11 +24,12 @@ export default function DashboardPage({
   const [query, setQuery] = useState("");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
+  const [sortDesc, setSortDesc] = useState(true);
 
   const loadMoreAnchorRef = useRef(null);
 
   const filtered = useMemo(() => {
-    return AGENTS.filter((agent) => {
+    const matches = AGENTS.filter((agent) => {
       const q = query.trim().toLowerCase();
 
       const matchesQuery =
@@ -45,7 +46,11 @@ export default function DashboardPage({
 
       return matchesQuery && matchesCategory && matchesPricing;
     });
-  }, [query, filters]);
+
+    return matches.sort((a, b) =>
+      sortDesc ? b.rating - a.rating : a.rating - b.rating
+    );
+  }, [query, filters, sortDesc]);
 
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE);
@@ -99,6 +104,7 @@ export default function DashboardPage({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Ask for an AI agent…"
+                aria-label="Search AI agents"
                 className="flex-1 bg-transparent text-sm text-neutral-100 placeholder:text-neutral-500 outline-none"
               />
             </div>
@@ -144,8 +150,16 @@ export default function DashboardPage({
             <span>
               {visibleAgents.length} of {filtered.length} agents
             </span>
-            <button className="rounded-full border border-white/10 bg-white/5 px-3 py-1 hover:border-white/40 hover:bg-white/10 transition-colors text-[11px]">
-              Sort · Rating
+            <button
+              type="button"
+              onClick={() => setSortDesc((prev) => !prev)}
+              aria-label={`Sort by rating ${sortDesc ? "descending" : "ascending"}`}
+              className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 hover:border-white/40 hover:bg-white/10 transition-colors text-[11px]"
+            >
+              Rating
+              <span className="text-neutral-400">
+                {sortDesc ? "↓" : "↑"}
+              </span>
             </button>
           </div>
 
@@ -228,7 +242,12 @@ function MobileFiltersSheet({ filters, onUpdateFilters, onClose }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
-      <button type="button" className="absolute inset-0" onClick={onClose} />
+      <button
+        type="button"
+        className="absolute inset-0"
+        onClick={onClose}
+        aria-label="Close filters"
+      />
 
       <motion.div
         className="relative w-full max-w-md h-[70vh] max-h-[80vh] rounded-t-3xl border border-white/10 bg-black/92 px-4 pt-4 pb-6"

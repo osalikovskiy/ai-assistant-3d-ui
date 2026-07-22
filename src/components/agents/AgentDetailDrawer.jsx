@@ -19,6 +19,7 @@ export default function AgentDetailDrawer({
         type="button"
         className="hidden lg:block flex-1"
         onClick={onClose}
+        aria-label="Close agent details"
       />
 
       <AgentPanel
@@ -85,6 +86,7 @@ function AgentPanel({ agent, onClose, onUseInAssistant }) {
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close"
             className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/60 text-xs text-neutral-200 hover:bg-white hover:text-black transition-colors"
           >
             ×
@@ -153,7 +155,7 @@ function AgentPanel({ agent, onClose, onUseInAssistant }) {
         </div>
       </div>
 
-      <div className="relative z-10 hidden lg:flex border-t border-white/10 bg-black/95 px-5 py-3 flex-wrap gap-2 justify-between">
+      <div className="relative z-10 hidden lg:flex border-t border-white/10 bg-black/95 px-5 py-3 flex-wrap gap-2 justify-between lg:rounded-b-3xl">
         <div className="flex flex-wrap gap-2">
           <button
             className="rounded-full bg-white text-black text-xs px-4 py-2 hover:bg-neutral-100 transition-colors"

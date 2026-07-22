@@ -8,22 +8,22 @@ const tabs = [
 
 export default function Header({ view, onChangeView }) {
   return (
-    <header className="flex items-center justify-between px-4 sm:px-8 pt-4 pb-2 border-b border-white/5 bg-black/40 backdrop-blur-2xl">
-      <div className="flex items-center gap-3">
-        <div className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-neutral-900 to-neutral-700 border border-white/10">
+    <header className="flex items-center justify-between px-4 sm:px-8 pt-4 pb-2 bg-transparent">
+      <button
+        type="button"
+        onClick={() => onChangeView("landing")}
+        className="flex items-center gap-3 text-left group"
+        aria-label="Go to home"
+      >
+        <div className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-neutral-900 to-neutral-700 border border-white/10 transition-transform group-hover:scale-105">
           <span className="text-[9px] tracking-[0.18em] uppercase text-neutral-300">
             AI
           </span>
         </div>
-        <div>
-          <p className="text-[10px] uppercase tracking-[0.3em] text-neutral-500">
-            AI Tools Hub
-          </p>
-          <p className="text-sm text-neutral-200">
-            Monochrome Neural Directory
-          </p>
-        </div>
-      </div>
+        <p className="text-sm tracking-[0.28em] uppercase text-neutral-300 group-hover:text-white transition-colors">
+          AI Tools Hub
+        </p>
+      </button>
 
       <nav className="relative flex items-center gap-2 text-xs md:text-sm bg-white/5 rounded-full border border-white/10 px-1 py-1">
         {tabs.map((tab) => {

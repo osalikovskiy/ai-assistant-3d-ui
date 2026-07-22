@@ -43,32 +43,80 @@ export default function AssistantPage({ activeAgent, onSwitchAgent }) {
     scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
   }, [messages.length, isTyping]);
 
-  const handleSend = (preset) => {
+  const handleSend = async (preset) => {
     const value = (preset ?? input).trim();
-    if (!value) return;
+    if (!value || isTyping) return;
 
-    const userMessage = {
-      id: Date.now(),
-      role: "user",
-      text: value,
-    };
+    const userMessage = { id: Date.now(), role: "user", text: value };
+    const history = [...messages, userMessage];
 
-    setMessages((prev) => [...prev, userMessage]);
+    setMessages(history);
     setInput("");
     setIsTyping(true);
 
-    setTimeout(() => {
-      const replyText = buildReplyWithRecommendations(value, agent);
+    const assistantId = Date.now() + 1;
+    let streamed = "";
+    let started = false;
 
-      const assistantMessage = {
-        id: Date.now() + 1,
-        role: "assistant",
-        text: replyText,
-      };
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: history.map((m) => ({ role: m.role, content: m.text })),
+          agent: { name: agent.name, category: agent.category },
+          catalog: AGENTS.map((a) => ({
+            name: a.name,
+            category: a.category,
+            pricing: a.pricing,
+            rating: a.rating,
+            description: a.description,
+            tags: a.tags,
+          })),
+        }),
+      });
 
-      setMessages((prev) => [...prev, assistantMessage]);
+      const contentType = res.headers.get("content-type") || "";
+      if (!res.ok || !res.body || !contentType.includes("text/plain")) {
+        throw new Error("Assistant request failed");
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+
+      while (true) {
+        const { done, value: chunk } = await reader.read();
+        if (done) break;
+        streamed += decoder.decode(chunk, { stream: true });
+        if (!streamed) continue;
+
+        if (!started) {
+          started = true;
+          setIsTyping(false);
+          setMessages((prev) => [
+            ...prev,
+            { id: assistantId, role: "assistant", text: streamed },
+          ]);
+        } else {
+          setMessages((prev) =>
+            prev.map((m) =>
+              m.id === assistantId ? { ...m, text: streamed } : m
+            )
+          );
+        }
+      }
+
+      if (!started) throw new Error("Empty response");
+    } catch {
+      // Graceful fallback (e.g. running `npm run dev` without the /api function):
+      // use the built-in local recommendation engine so the UI still works.
       setIsTyping(false);
-    }, 700);
+      const fallback = buildReplyWithRecommendations(value, agent);
+      setMessages((prev) => [
+        ...prev.filter((m) => m.id !== assistantId),
+        { id: assistantId, role: "assistant", text: fallback },
+      ]);
+    }
   };
 
   return (
@@ -137,6 +185,7 @@ export default function AssistantPage({ activeAgent, onSwitchAgent }) {
             <input
               className="flex-1 bg-transparent text-xs sm:text-sm text-neutral-100 placeholder:text-neutral-500 outline-none"
               placeholder="Ask something or describe your task…"
+              aria-label="Message the assistant"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
@@ -208,7 +257,7 @@ export default function AssistantPage({ activeAgent, onSwitchAgent }) {
               href={agent.url}
               target="_blank"
               rel="noreferrer"
-              className="w-full text-center rounded-full border border-white/20 bg-transparent text-xs px-4 py-2 hover:bg:white/10 hover:bg-white/10 transition-colors text-neutral-100"
+              className="w-full text-center rounded-full border border-white/20 bg-transparent text-xs px-4 py-2 hover:bg-white/10 transition-colors text-neutral-100"
             >
               Open in original UI
             </a>

@@ -1,5 +1,6 @@
 import React from "react";
 import { motion, useMotionValue, useTransform } from "framer-motion";
+import CategoryIcon from "./CategoryIcon";
 
 export default function AgentCard({ agent, onClick }) {
   const x = useMotionValue(0);
@@ -43,7 +44,11 @@ export default function AgentCard({ agent, onClick }) {
 
       <div className="relative z-10 px-4 py-4">
         <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-neutral-500 mb-3">
-          <span className="text-neutral-200 [text-shadow:0_0_10px_rgba(0,0,0,0.9)]">
+          <span className="flex items-center gap-1.5 text-neutral-200 [text-shadow:0_0_10px_rgba(0,0,0,0.9)]">
+            <CategoryIcon
+              category={agent.category}
+              className="h-3.5 w-3.5 text-neutral-400 group-hover:text-neutral-100 transition-colors"
+            />
             {agent.category}
           </span>
           <span className="flex items-center gap-1 text-neutral-400 group-hover:text-neutral-100 transition-colors">

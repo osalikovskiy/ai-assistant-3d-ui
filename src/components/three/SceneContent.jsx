@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useRef, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Environment, Float } from "@react-three/drei";
 import {
@@ -14,16 +14,33 @@ import GroundGrid from "./GroundGrid";
 function CameraRig() {
   const { camera } = useThree();
   const target = [0, 1.2, 0];
+  const pointer = useRef({ x: 0, y: 0 });
+
+  // The canvas sits behind a pointer-events-none overlay, so track the pointer
+  // on the window directly to drive a subtle parallax.
+  useEffect(() => {
+    const onMove = (e) => {
+      pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.current.y = -((e.clientY / window.innerHeight) * 2 - 1);
+    };
+    window.addEventListener("pointermove", onMove);
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
 
   useFrame((state) => {
     const t = state.clock.getElapsedTime() * 0.15;
 
     const radius = 5;
-    const x = Math.sin(t) * radius * 0.4;
+    // slow orbital drift, gently nudged by the pointer for interactivity
+    const px = pointer.current.x * 0.8;
+    const py = pointer.current.y * 0.5;
+
+    const x = Math.sin(t) * radius * 0.4 + px;
+    const y = 2 + py;
     const z = 5 + Math.cos(t) * radius * 0.2;
 
     camera.position.x += (x - camera.position.x) * 0.03;
-    camera.position.y += (2 - camera.position.y) * 0.03;
+    camera.position.y += (y - camera.position.y) * 0.03;
     camera.position.z += (z - camera.position.z) * 0.03;
     camera.lookAt(...target);
   });
